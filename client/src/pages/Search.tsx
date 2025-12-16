@@ -300,21 +300,21 @@ export default function Search() {
             </section>
           )}
 
-          <div className="space-y-4">
-            <h2 className="font-serif text-lg font-bold text-muted-foreground">
+          <div className="space-y-6 max-w-5xl mx-auto">
+            <h2 className="font-serif text-lg md:text-xl font-bold text-muted-foreground">
               {filteredCatches.length > 0 ? `Found ${filteredCatches.length} results` : 'No results found'}
             </h2>
             
-            <div className="grid gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredCatches.map((item) => (
                 <CatchCard key={item.id} data={item} />
               ))}
             </div>
 
             {filteredCatches.length === 0 && (
-              <div className="text-center py-12 text-muted-foreground">
+              <div className="text-center py-12 md:py-24 text-muted-foreground bg-muted/10 rounded-xl border border-dashed border-border">
                 <Fish className="w-12 h-12 mx-auto mb-3 opacity-20" />
-                <p>No catches match your criteria.</p>
+                <p className="text-lg">No catches match your criteria.</p>
                 <Button variant="link" onClick={clearFilters}>Clear filters</Button>
               </div>
             )}

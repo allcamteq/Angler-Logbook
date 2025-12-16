@@ -82,13 +82,13 @@ export default function LogCatch() {
 
   return (
     <Layout>
-      <div className="p-4 space-y-6">
-        <header>
-          <h2 className="text-2xl font-serif font-bold text-primary">Log a Catch</h2>
-          <p className="text-muted-foreground text-sm">Record the details of your latest landing.</p>
+      <div className="max-w-2xl mx-auto space-y-8">
+        <header className="space-y-2">
+          <h2 className="text-3xl font-serif font-bold text-primary">Log a Catch</h2>
+          <p className="text-muted-foreground">Record the details of your latest landing.</p>
         </header>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-8">
           
           {/* Photo Upload Placeholder */}
           <div className="aspect-video bg-muted/50 border-2 border-dashed border-muted-foreground/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-muted/70 transition-colors group">
@@ -98,8 +98,8 @@ export default function LogCatch() {
             <span className="text-sm font-medium text-muted-foreground">Upload Photo</span>
           </div>
 
-          <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label htmlFor="species">Species</Label>
                 <Input 
@@ -126,7 +126,7 @@ export default function LogCatch() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label htmlFor="weight">Weight (lbs)</Label>
                 <Input 
@@ -151,10 +151,10 @@ export default function LogCatch() {
               </div>
             </div>
 
-            <div className="space-y-4 pt-4 border-t border-border/50">
-              <h3 className="font-serif font-bold text-lg">Conditions</h3>
+            <div className="space-y-6 pt-6 border-t border-border/50">
+              <h3 className="font-serif font-bold text-xl">Conditions</h3>
               
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label>Tide Phase</Label>
                   <Select 
@@ -186,7 +186,7 @@ export default function LogCatch() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label>Time of Day</Label>
                   <Select
@@ -222,10 +222,10 @@ export default function LogCatch() {
                 </div>
               </div>
 
-              <div className="space-y-3">
-                 <div className="flex justify-between">
-                    <Label>Water Temp</Label>
-                    <span className="text-sm text-muted-foreground">{formData.waterTemp}°F</span>
+              <div className="space-y-4 bg-secondary/10 p-4 rounded-lg border border-border/50">
+                 <div className="flex justify-between items-center">
+                    <Label className="text-base">Water Temp</Label>
+                    <span className="text-lg font-mono text-primary">{formData.waterTemp}°F</span>
                  </div>
                  <Slider 
                    defaultValue={[65]} 
@@ -234,10 +234,11 @@ export default function LogCatch() {
                    step={1} 
                    value={[formData.waterTemp]}
                    onValueChange={([v]) => setFormData(prev => ({ ...prev, waterTemp: v }))}
+                   className="py-2"
                  />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-6">
                  <div className="space-y-2">
                     <Label htmlFor="current">Current (kts)</Label>
                     <Input 
@@ -262,7 +263,7 @@ export default function LogCatch() {
                  </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-6">
                  <div className="space-y-2">
                     <Label htmlFor="windSpeed">Wind Speed (mph)</Label>
                     <Input 
@@ -298,24 +299,26 @@ export default function LogCatch() {
               <Textarea 
                 id="notes" 
                 placeholder="Lure used, fight details, weather conditions..." 
-                className="min-h-[100px]" 
+                className="min-h-[120px] text-base" 
                 value={formData.notes}
                 onChange={(e) => setFormData({...formData, notes: e.target.value})}
               />
             </div>
           </div>
 
-          <Button type="submit" className="w-full h-12 text-lg font-medium shadow-lg hover:shadow-xl transition-all" disabled={isSubmitting}>
-            {isSubmitting ? (
-              <>
-                <Loader2 className="w-5 h-5 mr-2 animate-spin" /> Saving...
-              </>
-            ) : (
-              <>
-                <Fish className="w-5 h-5 mr-2" /> Log Catch
-              </>
-            )}
-          </Button>
+          <div className="pt-4">
+            <Button type="submit" className="w-full h-14 text-lg font-medium shadow-lg hover:shadow-primary/20 transition-all" disabled={isSubmitting}>
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-5 h-5 mr-2 animate-spin" /> Saving Catch...
+                </>
+              ) : (
+                <>
+                  <Fish className="w-5 h-5 mr-2" /> Log Catch
+                </>
+              )}
+            </Button>
+          </div>
         </form>
       </div>
     </Layout>
