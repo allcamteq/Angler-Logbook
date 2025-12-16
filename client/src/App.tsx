@@ -8,6 +8,7 @@ import Home from "@/pages/Home";
 import LogCatch from "@/pages/LogCatch";
 import Explore from "@/pages/Explore";
 import Search from "@/pages/Search";
+import { CatchProvider } from "@/lib/catchContext";
 
 function Router() {
   return (
@@ -24,10 +25,12 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
+      <CatchProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </CatchProvider>
     </QueryClientProvider>
   );
 }

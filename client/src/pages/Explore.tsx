@@ -1,7 +1,8 @@
 import { useState, useMemo } from "react";
 import Layout from "@/components/Layout";
 import CatchCard from "@/components/CatchCard";
-import { MOCK_CATCHES, MOON_PHASES, TIDE_STATES } from "@/lib/mockData";
+import { useCatches } from "@/lib/catchContext";
+import { MOON_PHASES, TIDE_STATES } from "@/lib/mockData";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Search, Filter, X, Fish } from "lucide-react";
@@ -19,6 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 
 export default function Explore() {
+  const { catches } = useCatches();
   const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState({
     species: "all",
@@ -26,10 +28,10 @@ export default function Explore() {
     moon: "all"
   });
 
-  const uniqueSpecies = Array.from(new Set(MOCK_CATCHES.map(c => c.species)));
+  const uniqueSpecies = Array.from(new Set(catches.map(c => c.species)));
 
   const filteredCatches = useMemo(() => {
-    return MOCK_CATCHES.filter(c => {
+    return catches.filter(c => {
       const matchesSearch = c.species.toLowerCase().includes(searchQuery.toLowerCase()) || 
                             c.location.toLowerCase().includes(searchQuery.toLowerCase());
       
@@ -39,7 +41,7 @@ export default function Explore() {
 
       return matchesSearch && matchesSpecies && matchesTide && matchesMoon;
     });
-  }, [searchQuery, filters]);
+  }, [searchQuery, filters, catches]);
 
   const activeFilterCount = Object.values(filters).filter(v => v !== "all").length;
 

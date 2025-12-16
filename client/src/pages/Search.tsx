@@ -1,7 +1,8 @@
 import { useState, useMemo } from "react";
 import Layout from "@/components/Layout";
 import CatchCard from "@/components/CatchCard";
-import { MOCK_CATCHES, TIDE_STATES, MOON_PHASES, TIMES_OF_DAY } from "@/lib/mockData";
+import { useCatches } from "@/lib/catchContext";
+import { TIDE_STATES, MOON_PHASES, TIMES_OF_DAY } from "@/lib/mockData";
 import { Input } from "@/components/ui/input";
 import { Search as SearchIcon, X, Fish, History, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
 
 export default function Search() {
+  const { catches } = useCatches();
   const [searchQuery, setSearchQuery] = useState("");
   const [recentSearches, setRecentSearches] = useState(["Montauk", "Striped Bass", "Full Moon"]);
   
@@ -34,7 +36,7 @@ export default function Search() {
   });
 
   const filteredCatches = useMemo(() => {
-    return MOCK_CATCHES.filter(c => {
+    return catches.filter(c => {
       // Text search
       const matchesSearch = !searchQuery || 
         c.species.toLowerCase().includes(searchQuery.toLowerCase()) || 
@@ -54,7 +56,7 @@ export default function Search() {
       return matchesSearch && matchesTide && matchesMoon && matchesTime && 
              matchesCurrent && matchesWind && matchesPressure && matchesHoursHigh;
     });
-  }, [searchQuery, filters]);
+  }, [searchQuery, filters, catches]);
 
   const activeFilterCount = Object.values(filters).filter(v => v !== "all" && v !== 0 && v !== 50 && v !== 980).length;
 
