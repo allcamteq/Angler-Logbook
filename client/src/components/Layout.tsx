@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Compass, PlusCircle, Home, User, Anchor } from "lucide-react";
+import { Compass, PlusCircle, Home, User, Anchor, Search } from "lucide-react";
 import texture from "@assets/generated_images/subtle_topographic_map_background_texture.png";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -48,8 +48,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="max-w-md mx-auto px-6 h-20 flex items-center justify-between">
           <NavItem href="/" icon={Home} label="Home" />
           
+          <NavItem href="/search" icon={Search} label="Search" />
+
           <Link href="/log">
-            <div className="relative -top-5">
+            <div className="relative -top-5 mx-2">
               <div className="w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-xl flex items-center justify-center transform transition-transform hover:scale-105 active:scale-95 cursor-pointer border-4 border-background">
                 <PlusCircle className="w-8 h-8" />
               </div>

@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import LogCatch from "@/pages/LogCatch";
 import Explore from "@/pages/Explore";
+import Search from "@/pages/Search";
 
 function Router() {
   return (
@@ -14,6 +15,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/log" component={LogCatch} />
       <Route path="/explore" component={Explore} />
+      <Route path="/search" component={Search} />
       <Route component={NotFound} />
     </Switch>
   );
