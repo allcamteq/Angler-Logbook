@@ -1,12 +1,13 @@
 import Layout from "@/components/Layout";
 import CatchCard from "@/components/CatchCard";
-import { MOCK_CATCHES } from "@/lib/mockData";
+import { useCatches } from "@/lib/catchContext";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { Link } from "wouter";
 
 export default function Home() {
-  const recentCatches = [...MOCK_CATCHES].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  const { catches } = useCatches();
+  const recentCatches = [...catches].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return (
     <Layout>
@@ -20,11 +21,11 @@ export default function Home() {
 
           <div className="grid grid-cols-3 gap-3">
             <div className="bg-card border border-border rounded-xl p-3 flex flex-col items-center justify-center shadow-sm">
-              <span className="text-3xl font-mono font-bold text-primary">24</span>
+              <span className="text-3xl font-mono font-bold text-primary">{catches.length}</span>
               <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Catches</span>
             </div>
             <div className="bg-card border border-border rounded-xl p-3 flex flex-col items-center justify-center shadow-sm">
-              <span className="text-3xl font-mono font-bold text-primary">8</span>
+              <span className="text-3xl font-mono font-bold text-primary">{new Set(catches.map(c => c.species)).size}</span>
               <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Species</span>
             </div>
             <div className="bg-card border border-border rounded-xl p-3 flex flex-col items-center justify-center shadow-sm">
