@@ -57,6 +57,11 @@ export default function CatchCard({ data }: CatchCardProps) {
               <Badge variant="secondary" className="text-xs px-1.5 py-0.5 h-auto font-normal bg-indigo-100/50 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800">
                 <Moon className="w-3 h-3 mr-1" /> {data.conditions.moonPhase}
               </Badge>
+              {data.conditions.pressure && (
+                <Badge variant="secondary" className="text-xs px-1.5 py-0.5 h-auto font-normal bg-slate-100/50 text-slate-800 dark:bg-slate-900/30 dark:text-slate-300 border-slate-200 dark:border-slate-800">
+                  <span className="text-[10px] mr-1">hPa</span> {data.conditions.pressure}
+                </Badge>
+              )}
             </div>
           </div>
           

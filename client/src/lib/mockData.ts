@@ -17,10 +17,14 @@ export interface Catch {
   };
   conditions: {
     tide: TideState;
+    currentSpeed: number; // knots
     moonPhase: MoonPhase;
     waterTemp: number; // F
     windSpeed: number; // mph
     windDirection: string;
+    pressure: number; // mbar
+    hoursBeforeHighTide: number;
+    timeOfDay: "Morning" | "Afternoon" | "Evening" | "Night";
     weather: string;
   };
   notes: string;
@@ -41,10 +45,14 @@ export const MOCK_CATCHES: Catch[] = [
     },
     conditions: {
       tide: "Falling",
+      currentSpeed: 2.5,
       moonPhase: "Full Moon",
       waterTemp: 62,
       windSpeed: 15,
       windDirection: "NE",
+      pressure: 1015,
+      hoursBeforeHighTide: -2,
+      timeOfDay: "Morning",
       weather: "Overcast"
     },
     notes: "Caught on a topwater plug right at first light. Blitzing conditions."
@@ -63,10 +71,14 @@ export const MOCK_CATCHES: Catch[] = [
     },
     conditions: {
       tide: "Rising",
+      currentSpeed: 1.2,
       moonPhase: "Waxing Crescent",
       waterTemp: 71,
       windSpeed: 8,
       windDirection: "SE",
+      pressure: 1020,
+      hoursBeforeHighTide: 3,
+      timeOfDay: "Afternoon",
       weather: "Sunny"
     },
     notes: "Sight casted in the grass. Took a crab fly."
@@ -85,10 +97,14 @@ export const MOCK_CATCHES: Catch[] = [
     },
     conditions: {
       tide: "High",
+      currentSpeed: 3.0,
       moonPhase: "New Moon",
       waterTemp: 82,
       windSpeed: 12,
       windDirection: "E",
+      pressure: 1012,
+      hoursBeforeHighTide: 0,
+      timeOfDay: "Morning",
       weather: "Partly Cloudy"
     },
     notes: "Landed after a 45 minute fight. Released strong."
@@ -106,11 +122,15 @@ export const MOCK_CATCHES: Catch[] = [
       avatar: "https://randomuser.me/api/portraits/women/12.jpg"
     },
     conditions: {
-      tide: "Low", // N/A really but keeping type consistency
+      tide: "Low",
+      currentSpeed: 0.5,
       moonPhase: "First Quarter",
       waterTemp: 54,
       windSpeed: 5,
       windDirection: "W",
+      pressure: 1018,
+      hoursBeforeHighTide: 6,
+      timeOfDay: "Evening",
       weather: "Clear"
     },
     notes: "Evening hatch, dry fly action."
@@ -123,3 +143,4 @@ export const MOON_PHASES: MoonPhase[] = [
 ];
 
 export const TIDE_STATES: TideState[] = ["High", "Low", "Rising", "Falling"];
+export const TIMES_OF_DAY = ["Morning", "Afternoon", "Evening", "Night"];

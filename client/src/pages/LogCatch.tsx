@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
-import { MOON_PHASES, TIDE_STATES } from "@/lib/mockData";
+import { MOON_PHASES, TIDE_STATES, TIMES_OF_DAY } from "@/lib/mockData";
 import { Camera, MapPin, Fish, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
@@ -24,6 +24,8 @@ export default function LogCatch() {
     location: "",
     tide: "",
     moon: "",
+    timeOfDay: "",
+    hoursBeforeHighTide: "0"
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -35,7 +37,7 @@ export default function LogCatch() {
       setIsSubmitting(false);
       toast({
         title: "Catch Logged!",
-        description: "Your striped bass has been added to your log.",
+        description: "Your catch has been added to your log.",
       });
       setLocation("/");
     }, 1500);
@@ -114,12 +116,53 @@ export default function LogCatch() {
                 </div>
               </div>
 
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label>Time of Day</Label>
+                  <Select>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select Time" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {TIMES_OF_DAY.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label>Hours to High Tide</Label>
+                   <Select>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select Hours" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="-2">-2 Hours</SelectItem>
+                      <SelectItem value="-1">-1 Hour</SelectItem>
+                      <SelectItem value="0">High Tide</SelectItem>
+                      <SelectItem value="1">+1 Hour</SelectItem>
+                      <SelectItem value="2">+2 Hours</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
               <div className="space-y-3">
                  <div className="flex justify-between">
                     <Label>Water Temp</Label>
                     <span className="text-sm text-muted-foreground">65°F</span>
                  </div>
                  <Slider defaultValue={[65]} max={100} min={30} step={1} />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                 <div className="space-y-2">
+                    <Label htmlFor="current">Current (kts)</Label>
+                    <Input id="current" type="number" step="0.1" placeholder="0.0" />
+                 </div>
+                 <div className="space-y-2">
+                    <Label htmlFor="pressure">Pressure (hPa)</Label>
+                    <Input id="pressure" type="number" step="1" placeholder="1013" />
+                 </div>
               </div>
             </div>
 
